@@ -118,25 +118,44 @@ Xcloudn 面向两个方向：
 
 Xcloudn 未进行任何形式的私募、公募或融资。**没有投资人，没有机构份额，没有锁仓承诺。**
 
+在计划层面，总量的 75%（37,500,000 枚）将用于社区空投，详见第 6 章；剩余部分由项目方持有，用于 PancakeSwap 流动性做市与后续运营支出。计划与链上实时持币结构可能不一致，**以链上数据为准**，本节的计划不构成任何持仓承诺。
+
 ---
 
 ## 6. 空投计划
 
 ### 6.1 总量
 
-空投池共 **1,000,000 枚**，占总量 2%。
+空投池共 **37,500,000 枚**，占总量 **75%**。
+
+这是刻意的选择：Xcloudn 没有私募、没有机构份额、没有团队锁仓，绝大部分代币的最终归宿就是社区。留在项目方手中的部分主要用于流动性做市与后续运营。
 
 ### 6.2 参与规则
 
 | 行为 | 奖励 |
 |---|---|
-| 首次领取 | 随机 **1 – 10 枚** |
-| 邀请一位用户完成领取 | 额外 **+2 枚** |
-| 分享活动并提交截图，经人工审核通过 | 额外 **+5 枚** |
+| 首次领取 | 随机 **10 – 100 枚** |
+| 邀请一位用户完成首次领取 | 邀请人额外 **+20 枚** |
+| 分享活动并提交截图，经人工审核通过 | 额外 **+50 枚** |
 
-每人每个地址仅可领取一次。随机数额由链上随机数生成，不可人为指定。
+每人每个地址仅可领取一次。随机数额由链上随机数生成，不可人为指定。分享奖励需由审核方签发一次性凭证，未通过审核无法领取。
 
-### 6.3 防刷原则
+按人均约 55 枚（10–100 的中位区间）估算，75% 的空投池可覆盖约 60 万个独立地址；实际覆盖数量取决于随机结果与邀请、分享奖励的占比。
+
+### 6.3 发放方式
+
+空投由一枚独立的发放合约执行，与代币合约完全分离——代币合约本身没有增发、冻结或转账限制，空投合约只负责按规则把已经转入的 Xcdn 发出去：
+
+| 项目 | 内容 |
+|---|---|
+| 合约源码 | 本仓库 `contracts/XcdnAirdrop.sol` |
+| 发放上限 | 硬编码 37,500,000 枚，发满即停 |
+| 管理员权限 | 仅可设置审核签名者、暂停活动、提取未发完的余额 |
+| 领取记录 | 链上公开，任何地址是否已领取可独立查询 |
+
+管理员权限无法凭空发币，也无法修改已发放记录。活动结束后未发完的部分可取回，不会被锁死。
+
+### 6.4 防刷原则
 
 空投的存在意义是让代币到达真实用户手中，而不是制造地址数量。因此：
 
@@ -228,7 +247,7 @@ The project positions itself as a next-generation on-chain sports prediction pla
 
 The contract carries **no owner, no mint function, no pause, no blacklist and no transfer tax**. The only privileged-free capability is self-burn (`burn` / `burnFrom`). The deployed bytecode has been verified on Sourcify with exact match on both creation and runtime.
 
-An airdrop of 1,000,000 XCDN (2% of total supply) is allocated to the community: 1–10 tokens randomly per claimant, +2 for a successful referral, +5 for a verified share campaign submission.
+An airdrop of **37,500,000 XCDN (75% of total supply)** is allocated to the community: 10–100 tokens randomly per claimant, +20 for a successful referral and +50 for a verified share campaign submission. Distribution runs through a separate, dedicated airdrop contract (`contracts/XcdnAirdrop.sol`) with a hard cap of 37.5 million tokens; the token contract itself remains unchanged, with no mint, no pause and no blacklist.
 
 **Risk disclosure:** current liquidity is limited and price sensitivity to trade size is high. Xcloudn has no funding, no institutional backing and no exchange endorsement. This document is a technical description, not investment advice.
 
